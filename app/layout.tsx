@@ -20,6 +20,7 @@ export const metadata = {
   alternates: {
     canonical: siteUrl,
   },
+  manifest: "/manifest.webmanifest",
   openGraph: {
     type: "website",
     locale: "ja_JP",
@@ -41,10 +42,35 @@ export const metadata = {
   },
 }
 
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  name: "humming-renote",
+  url: siteUrl,
+  description:
+    "鼻歌を録音するだけでAIが音程を解析し、五線譜に自動採譜するWebアプリ。",
+  applicationCategory: "MusicApplication",
+  operatingSystem: "Any",
+  offers: {
+    "@type": "Offer",
+    price: "0",
+    priceCurrency: "JPY",
+  },
+  publisher: {
+    "@type": "Organization",
+    name: "株式会社リロード",
+    url: "https://reload.co.jp",
+  },
+}
+
 const RootLayout = ({ children }: { children: React.ReactNode }) => {
   return (
     <html lang="ja">
       <body>
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+        />
         <header className={styles.header}>
           <Title className={styles.title}>humming-renote</Title>
         </header>

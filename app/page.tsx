@@ -22,6 +22,7 @@ const Page: FC = () => {
   return (
     <div className={styles.page}>
       <div className={styles.intro}>
+        <h2 className={styles.introHeading}>使い方</h2>
         <p>
           思いついたメロディー、鼻歌のまま消えちゃうのもったいない。
           ボタン押して鼻歌歌うだけで、自動で楽譜にしてくれるよ。
@@ -67,7 +68,7 @@ const Page: FC = () => {
 
       {noteEvents && (
         <div className={styles.resultCard}>
-          <p className={styles.resultTitle}>採譜結果 ({noteEvents.length}音)</p>
+          <h2 className={styles.resultTitle}>採譜結果 ({noteEvents.length}音)</h2>
           {noteEvents.length > 0 ? (
             <>
               <Staff noteEvents={noteEvents} />
